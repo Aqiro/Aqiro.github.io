@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MultiGuild Bot — Прокачай свой Discord сервер</title>
+    <title>Sacred Bot — Возвысь свой Discord сервер</title>
     <style>
         :root {
-            --bg-main: #0f1115;
-            --bg-card: #18191c;
-            --bg-blur: #1e1f22;
-            --text-main: #f2f3f5;
-            --text-muted: #949ba4;
-            --blurple: #5865f2;
-            --blurple-hover: #4752c4;
-            --green: #23a55a;
-            --gold: #f5b041;
+            --bg-main: #0b0c10;
+            --bg-card: #14171c;
+            --bg-blur: #1a1d24;
+            --text-main: #f5f6fa;
+            --text-muted: #9aa0a6;
+            --gold: #ffb830;
+            --gold-hover: #e09e1f;
+            --green: #2ecc71;
+            --dark-gold: rgba(255, 184, 48, 0.15);
         }
 
         * {
@@ -37,35 +37,38 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 8%;
-            background-color: rgba(24, 25, 28, 0.8);
+            background-color: rgba(20, 23, 28, 0.8);
             backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: bold;
             display: flex;
             align-items: center;
             gap: 10px;
+            letter-spacing: 0.5px;
         }
 
         .logo span {
-            color: var(--blurple);
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 184, 48, 0.3);
         }
 
         nav a {
             color: var(--text-main);
             text-decoration: none;
-            margin-left: 20px;
+            margin-left: 25px;
             transition: color 0.2s;
+            font-size: 0.95rem;
         }
 
         nav a:hover {
-            color: var(--blurple);
+            color: var(--gold);
         }
 
         /* Главный баннер */
@@ -75,20 +78,24 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 100px 20px 60px 20px;
-            background: radial-gradient(circle at top, rgba(88, 101, 242, 0.15), transparent 60%);
+            padding: 120px 20px 70px 20px;
+            background: radial-gradient(circle at top, var(--dark-gold), transparent 65%);
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 3.8rem;
             margin-bottom: 20px;
             font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, #ffeaa7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
             color: var(--text-muted);
-            font-size: 1.2rem;
-            max-width: 600px;
+            font-size: 1.25rem;
+            max-width: 650px;
             margin-bottom: 40px;
         }
 
@@ -96,23 +103,26 @@
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 14px 28px;
+            gap: 12px;
+            padding: 16px 32px;
             border-radius: 8px;
             font-weight: 600;
             text-decoration: none;
-            transition: background-color 0.2s, transform 0.1s;
+            transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
             cursor: pointer;
+            font-size: 1.05rem;
         }
 
         .btn-primary {
-            background-color: var(--blurple);
-            color: white;
+            background-color: var(--gold);
+            color: #0b0c10;
+            box-shadow: 0 4px 20px rgba(255, 184, 48, 0.2);
         }
 
         .btn-primary:hover {
-            background-color: var(--blurple-hover);
+            background-color: var(--gold-hover);
             transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(255, 184, 48, 0.3);
         }
 
         /* Блок статистики */
@@ -120,84 +130,86 @@
             display: flex;
             justify-content: center;
             gap: 40px;
-            margin: 40px 0;
+            margin: 50px 0;
             flex-wrap: wrap;
         }
 
         .stat-card {
             background-color: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 20px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 24px 45px;
             border-radius: 12px;
             text-align: center;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
         .stat-number {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             font-weight: 800;
-            color: var(--blurple);
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(255, 184, 48, 0.1);
         }
 
         .stat-label {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             margin-top: 5px;
         }
 
         /* Разделы команд */
         .main-content {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: 0 auto;
             padding: 40px 20px;
         }
 
         .section-title {
             text-align: center;
-            font-size: 2.2rem;
-            margin-bottom: 40px;
+            font-size: 2.4rem;
+            margin-bottom: 50px;
             position: relative;
         }
 
         .section-title::after {
             content: '';
             display: block;
-            width: 50px;
+            width: 60px;
             height: 4px;
-            background-color: var(--blurple);
-            margin: 10px auto 0 auto;
+            background-color: var(--gold);
+            margin: 12px auto 0 auto;
             border-radius: 2px;
+            box-shadow: 0 0 8px var(--gold);
         }
 
         .modules-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
         }
 
         .module-card {
             background-color: var(--bg-card);
-            border-radius: 12px;
-            padding: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 14px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
         }
 
         .module-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-            border-color: rgba(88, 101, 242, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            border-color: rgba(255, 184, 48, 0.25);
         }
 
         .module-header {
             display: flex;
             align-items: center;
             gap: 15px;
-            font-size: 1.4rem;
+            font-size: 1.45rem;
             font-weight: 700;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             color: #fff;
         }
 
@@ -206,40 +218,41 @@
         }
 
         .command-item {
-            background-color: rgba(255, 255, 255, 0.02);
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            border-left: 3px solid var(--blurple);
+            background-color: rgba(255, 255, 255, 0.01);
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--gold);
         }
 
         .command-name {
             font-family: 'Courier New', Courier, monospace;
             color: var(--text-main);
             font-weight: bold;
-            font-size: 1rem;
+            font-size: 1.05rem;
         }
 
         .command-desc {
             color: var(--text-muted);
             font-size: 0.9rem;
-            margin-top: 4px;
+            margin-top: 6px;
         }
 
         /* Футер */
         footer {
             text-align: center;
-            padding: 40px 20px;
+            padding: 50px 20px;
             color: var(--text-muted);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            margin-top: 80px;
             background-color: var(--bg-card);
+            font-size: 0.95rem;
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            header { flex-direction: column; gap: 15px; }
-            nav a { margin: 0 10px; }
+            .hero h1 { font-size: 2.6rem; }
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            nav a { margin: 0 12px; }
         }
     </style>
 </head>
@@ -247,109 +260,109 @@
 
     <header>
         <div class="logo">
-            🤖 MultiGuild<span>Bot</span>
+            ✨ Sacred<span>Bot</span>
         </div>
         <nav>
             <a href="#features">Преимущества</a>
             <a href="#commands">Команды</a>
-            <a href="https://discord.com" target="_blank" style="color: var(--blurple); font-weight: bold;">Добавить бота</a>
+            <a href="https://discord.com/api/oauth2/authorize?client_id=1518373177326047462&permissions=8&scope=bot%20applications.commands" target="_blank" style="color: var(--gold); font-weight: bold;">Добавить бота</a>
         </nav>
     </header>
 
-    <section class="hero">
+    <section class="hero" id="features">
         <h1>Экономика, Модерация и Приватные Комнаты</h1>
-        <p>Многофункциональный Discord-бот, разработанный для крупных сообществ. Полное управление через удобное интуитивное меню настроек.</p>
+        <p>Многофункциональный инструмент нового поколения для крупных Discord-сообществ. Абсолютный контроль над сервером через интуитивное меню настроек.</p>
         
-        <a href="https://discord.com/api/oauth2/authorize?client_id=YOUR_BOT_ID&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-primary">
+        <a href="https://discord.com/api/oauth2/authorize?client_id=1518373177326047462&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-primary">
             <svg width="24" height="24" viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.86,54.65,1,77.53A105.73,105.73,0,0,0,32,96.36a77.7,77.7,0,0,0,6.63-10.85,68.43,68.43,0,0,1-10.4-5c.87-.64,1.71-1.32,2.51-2a75.52,75.52,0,0,0,72.64,0c.8.7,1.64,1.38,2.51,2a68.43,68.43,0,0,1-10.4,5,77.7,77.7,0,0,0,6.63,10.85,105.73,105.73,0,0,0,31-18.83C129.87,50.2,123.41,27.42,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/></svg>
-            Пригласить на сервер
+            Авторизовать Sacred Bot
         </a>
 
         <div class="stats-container">
             <div class="stat-card">
                 <div class="stat-number" id="serverCount" data-target="1342">0</div>
-                <div class="stat-label">Серверов обслуживается</div>
+                <div class="stat-label">Серверов защищено</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number" id="userCount" data-target="450000">0</div>
-                <div class="stat-label">Активных пользователей</div>
+                <div class="stat-label">Пользователей онлайн</div>
             </div>
         </div>
     </section>
 
     <main class="main-content" id="commands">
-        <h2 class="section-title">Функционал и Команды</h2>
+        <h2 class="section-title">Система и Архитектура Команд</h2>
 
         <div class="modules-grid">
             
             <div class="module-card">
-                <div class="module-header">💰 Экономика</div>
+                <div class="module-header">💰 Экономика и Геймификация</div>
                 <ul class="command-list">
                     <li class="command-item">
                         <div class="command-name">/balance [участник]</div>
-                        <div class="command-desc">Показывает баланс монет на текущем сервере. В ЛС отображает общий кросс-серверный ЛС-баланс.</div>
+                        <div class="command-desc">Показывает локальный баланс монет. В личных сообщениях отображает глобальный кросс-серверный счёт.</div>
                     </li>
                     <li class="command-item">
                         <div class="command-name">/daily</div>
-                        <div class="command-desc">Получить ежедневную награду (50 монет). Награда рассчитывается индивидуально для каждого сервера.</div>
+                        <div class="command-desc">Получить индивидуальную суточную награду сервера (50 монет). Кулдаун 24 часа.</div>
                     </li>
                     <li class="command-item">
                         <div class="command-name">/box buy</div>
-                        <div class="command-desc">Купить лутбокс за 50 монет и выбить случайный предмет различной редкости (от обычного до мифического).</div>
+                        <div class="command-desc">Приобрести таинственный лутбокс. Испытайте удачу и соберите коллекцию предметов разной редкости.</div>
                     </li>
                     <li class="command-item">
                         <div class="command-name">/leaderboard</div>
-                        <div class="command-desc">Просмотр топа участников сервера по балансу, сообщениям или времени в голосовых каналах.</div>
+                        <div class="command-desc">Глобальный рейтинг участников по балансу, текстовой активности или времени в голосовых сессиях.</div>
                     </li>
                 </ul>
             </div>
 
             <div class="module-card">
-                <div class="module-header">🔒 Приватные комнаты</div>
+                <div class="module-header">🔒 Персональные Комнаты</div>
                 <ul class="command-list">
                     <li class="command-item">
-                        <div class="command-name">Создание по входу</div>
-                        <div class="command-desc">Зайдите в специальный канал-триггер, чтобы бот мгновенно создал вашу персональную комнату.</div>
+                        <div class="command-name">Динамический Вход</div>
+                        <div class="command-desc">Просто перейдите в канал-триггер, и бот мгновенно развернёт приватное голосовое пространство для вас.</div>
                     </li>
                     <li class="command-item">
-                        <div class="command-name">Единая интерактивная панель</div>
-                        <div class="command-desc">Управляйте комнатой кнопками: менять название, лимиты, выгонять, банить или передавать права прямо из текстового чата.</div>
+                        <div class="command-name">Интерактивный Пульт</div>
+                        <div class="command-desc">Управляйте комнатой кнопками в чате: меняйте лимиты, закрывайте доступ, исключайте или передавайте права в один клик.</div>
                     </li>
                 </ul>
             </div>
 
             <div class="module-card">
-                <div class="module-header">🛡️ Модерация</div>
+                <div class="module-header">🛡️ Модерация и Безопасность</div>
                 <ul class="command-list">
                     <li class="command-item">
                         <div class="command-name">/action @участник</div>
-                        <div class="command-desc">Панель быстрых действий для модераторов: выдать варн, замутить, снять мут или очистить историю нарушений.</div>
+                        <div class="command-desc">Консоль быстрого реагирования: моментальная выдача предупреждений, мьютов, киков или полная очистка истории.</div>
                     </li>
                     <li class="command-item">
                         <div class="command-name">/warnings @участник</div>
-                        <div class="command-desc">Посмотреть подробный лог и историю предупреждений конкретного пользователя.</div>
+                        <div class="command-desc">Открыть подробный структурированный лог нарушений и предупреждений конкретного пользователя.</div>
                     </li>
                     <li class="command-item">
                         <div class="command-name">/clearwarn [id]</div>
-                        <div class="command-desc">Удалить конкретное предупреждение из базы данных по его идентификатору.</div>
+                        <div class="command-desc">Бесследное удаление записи о конкретном варне из базы данных проекта по его уникальному ID.</div>
                     </li>
                 </ul>
             </div>
 
             <div class="module-card">
-                <div class="module-header">⚙️ Настройки сервера</div>
+                <div class="module-header">⚙️ Конфигурация Сервера</div>
                 <ul class="command-list">
                     <li class="command-item">
                         <div class="command-name">/settings</div>
-                        <div class="command-desc">Единая панель управления для администраторов сервера. Позволяет настраивать авто-роли, донат-тиры и роли модераторов через селекты.</div>
+                        <div class="command-desc">Центральный пульт управления для Администрации. Тонкая настройка модулей и ролей через удобные меню-селекты.</div>
                     </li>
                     <li class="command-item">
                         <div class="command-name">🎭 Авто-роли</div>
-                        <div class="command-desc">Автоматическая выдача ролей при входе на сервер и синхронизация ролей по кастомному тегу.</div>
+                        <div class="command-desc">Мгновенное присвоение стартовых ролей при входе и гибкая синхронизация статусов по кастомным тегам.</div>
                     </li>
                     <li class="command-item">
-                        <div class="command-name">💳 Донат подписки</div>
-                        <div class="command-desc">Настройка до 5 уровней платных подписок с ручным подтверждением модераторами через команду `/donategrant`.</div>
+                        <div class="command-name">💳 Премиум Подписки</div>
+                        <div class="command-desc">Конфигурация до 5 уровней донат-тиров с ручным аппрувом от модераторов через встроенную систему обработки.</div>
                     </li>
                 </ul>
             </div>
@@ -358,7 +371,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 MultiGuild Bot. Разработано с использованием discord.py и Components v2.</p>
+        <p>&copy; 2026 Sacred Bot. Все права защищены. Разработано с использованием discord.py и Components v2.</p>
     </footer>
 
     <script>
@@ -368,7 +381,6 @@
             counters.forEach(counter => {
                 const target = +counter.getAttribute('data-target');
                 let count = 0;
-                // Скорость анимации зависит от размера числа
                 const speed = target / 80; 
 
                 const updateCount = () => {
@@ -388,7 +400,6 @@
             });
         }
 
-        // Запуск анимации при полной загрузке страницы
         window.addEventListener('DOMContentLoaded', animateCounters);
     </script>
 </body>
